@@ -1,6 +1,7 @@
 # SACHA MORGESE MERPAY FRONTEND TEST
 
 ## STEPS
+
 Creating a frontend application using react-create-app
 Added some configuration to the repo for installing/running/linting
 Added Frontend libraries (React Router, Styled Components)
@@ -8,8 +9,10 @@ Added centralized state with React context.
 Created Grid
 Created ItemList page
 Created ItemCard component
+Worked on Search bar (no debouncer)
 
 ## REASONING
+
 I decided to go with React simply because it is the UI framework/library I am most experienced with.
 I also decided to stick with the LTS edition of node, so I put an .nvmrc file in the root and changed the engine field in
 `package.json`
@@ -27,4 +30,6 @@ to look like on the pictures when in mobile mode, but also to be able to scale i
 
 For that, not being constrained by legacy code, I'm using a simple grid built in CSS. This grid is relatively content
 agnostic, but the component API is also very limited seen the way I'm using it.
+I then proceeded to create the card items that fill the grid.
 
+I created a search bar component imagining it's something that would be rused somewhere else.
