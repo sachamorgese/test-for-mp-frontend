@@ -61,7 +61,10 @@
     "prettier": "^2.7.1"
   },
   "lint-staged": {
-    "*.{css,md,ts,tsx}": "prettier --write",
-    "*.{ts,tsx}": "lint"
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "lint"
+    ],
+    "*.{css,md}": "prettier --write"
   }
 }
