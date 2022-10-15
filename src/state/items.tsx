@@ -1,22 +1,5 @@
 import React, { Context, Dispatch, SetStateAction } from 'react';
-
-type Item = {
-  id: number;
-  name: string;
-  description: string;
-  like_count: number;
-  comment_count: number;
-  price: number;
-  is_sold_out: boolean;
-  shipping_fee: string;
-  image: string;
-  category_id: number;
-};
-
-type Category = {
-  id: number;
-  name: string;
-};
+import { Category, Item } from '../types';
 
 type ItemStoreContextType = {
   items: Item[];

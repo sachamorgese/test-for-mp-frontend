@@ -3,12 +3,28 @@
 ## STEPS
 Creating a frontend application using react-create-app
 Added some configuration to the repo for installing/running/linting
+Added Frontend libraries (React Router, Styled Components)
+Added centralized state with React context.
+Created Grid
+Created ItemList page
+Created ItemCard component
 
-## RESONING
+## REASONING
 I decided to go with React simply because it is the UI framework/library I am most experienced with.
 I also decided to stick with the LTS edition of node, so I put an .nvmrc file in the root and changed the engine field in
 `package.json`
 I went with concurrently to run both frontend and backend with a single command and used it for installing dependencies
 and running both applications from the root folder.
 Since it was requested of me to style a page as close as possible to an image, I didn't use any CSS libraries such as
-Bootstrap or Tailwind, but decided to use Styled Components instead to be able to customize the style using JS. 
+Bootstrap or Tailwind, but decided to use Styled Components instead to be able to customize the style using JS.
+Next, I added a route for Error Handling since React Router V6 offers a very simple way to add one and it helps in development
+Finally, I added the state using React Context. The application was simple enough to not need a centralized state, but
+creating it with the idea of it being scalable, I decided to add a simple state.
+The choice of context is simple: Simplicity and bundle size. It's included in React and requires almost no boilerplate.
+
+Starting to work on the item list without clear sizing, I decided to make it responsive to a certain extent. I want the page
+to look like on the pictures when in mobile mode, but also to be able to scale it for desktop in the hypothetical future.
+
+For that, not being constrained by legacy code, I'm using a simple grid built in CSS. This grid is relatively content
+agnostic, but the component API is also very limited seen the way I'm using it.
+

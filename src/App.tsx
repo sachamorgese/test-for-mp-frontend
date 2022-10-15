@@ -2,16 +2,26 @@ import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import ItemList from './pages/ItemList';
 import { ItemContextProvider } from './state';
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
+
+const GlobalStyle = createGlobalStyle`
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Open-Sans, Helvetica, Sans-Serif;
+  }
+`;
 
 const AppContainer = styled.div`
   width: 100%;
   background-color: #f1f1f1;
+  min-height: 100vh;
 `;
 
 function App() {
   return (
     <ItemContextProvider>
+      <GlobalStyle />
       <AppContainer>
         <Routes>
           <Route path='/' element={<ItemList />} />
