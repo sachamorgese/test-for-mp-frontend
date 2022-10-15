@@ -8,20 +8,22 @@ import { useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import { useEffect, useState } from 'react';
 
-const HEADER_HEIGHT = '50px';
+const HEADER_HEIGHT = 50;
 
 const ItemListPage = styled.div`
   width: calc(100% - ${GRID_CONFIG.gap * 2}px);
   max-width: 1296px;
-  margin: ${HEADER_HEIGHT} auto;
+  margin: ${HEADER_HEIGHT}px auto;
+  padding: 20px 0 100px;
 `;
 
 const Header = styled.div`
-  height: ${HEADER_HEIGHT};
+  height: ${HEADER_HEIGHT}px;
   width: 100%;
   background-color: white;
   position: fixed;
   top: 0;
+  z-index: 10;
 `;
 
 export default function ItemList() {
@@ -56,24 +58,26 @@ export default function ItemList() {
       item.name.toLowerCase().includes(searchValue.toLowerCase())
     );
     setFilteredItems(filteredItems);
-  }, [searchValue]);
+  }, [searchValue, items]);
 
   const handleElementClick = (id: number) => {
     navigate('/items/' + id);
   };
 
   return (
-    <ItemListPage>
+    <>
       <Header>
         <SearchBar value={searchValue} onChange={setSearchValue} />
       </Header>
-      <Grid columnWidth={GRID_CONFIG.columnWidth} gap={GRID_CONFIG.gap}>
-        <>
-          {filteredItems.map((item) => (
-            <ItemCard key={item.id} onClick={handleElementClick} {...item} />
-          ))}
-        </>
-      </Grid>
-    </ItemListPage>
+      <ItemListPage>
+        <Grid columnWidth={GRID_CONFIG.columnWidth} gap={GRID_CONFIG.gap}>
+          <>
+            {filteredItems.map((item) => (
+              <ItemCard key={item.id} onClick={handleElementClick} {...item} />
+            ))}
+          </>
+        </Grid>
+      </ItemListPage>
+    </>
   );
 }

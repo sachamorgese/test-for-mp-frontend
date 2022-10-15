@@ -28,7 +28,8 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "lint": "eslint ./src/**/* --fix",
+    "lint": "eslint ./src/**/*",
+    "lint:fix": "eslint ./src/**/*",
     "postinstall": "npm run install:backend",
     "install:backend": "cd api-server && npm install",
     "start:backend": "cd api-server && npm start",
@@ -61,10 +62,6 @@
     "prettier": "^2.7.1"
   },
   "lint-staged": {
-    "*.{ts,tsx}": [
-      "prettier --write",
-      "lint"
-    ],
-    "*.{css,md}": "prettier --write"
+    "*.{ts,tsx,css,md}": "prettier --write"
   }
 }

@@ -12,10 +12,32 @@ const ItemCardContainer = styled.div`
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  position: relative;
 
   p {
     margin: 0;
     overflow: hidden;
+  }
+
+  .triangle {
+    position: absolute;
+    background-color: #e95140;
+    top: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    clip-path: polygon(0% 0%, 0% 50%, 50% 0%);
+  }
+
+  .triangle:after {
+    content: 'SOLD';
+    font-size: 13px;
+    color: white;
+    letter-spacing: 1.5px;
+    top: 11%;
+    left: 2%;
+    display: block;
+    position: absolute;
+    transform: rotate(-45deg);
   }
 
   .details {
@@ -71,6 +93,7 @@ export default function ItemCard(props: ItemCardProps) {
   return (
     <ItemCardContainer onClick={() => props.onClick(props.id)}>
       <Image src={props.image} />
+      {props.is_sold_out && <span className='triangle' />}
       <div className='details'>
         <p className='name'>{props.name}</p>
         <div className='price-likes-container'>
