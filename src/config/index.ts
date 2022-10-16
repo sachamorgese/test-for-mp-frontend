@@ -5,6 +5,8 @@ export const GRID_CONFIG = {
 
 export const HEADER_CONFIG = {
   height: 70,
+  topHeight: 40,
+  bottomHeight: 30,
 };
 
 export const COLORS = {

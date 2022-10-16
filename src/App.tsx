@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import ItemList from './pages/ItemList';
 import { ItemContextProvider } from './state';
 import styled, { createGlobalStyle } from 'styled-components';
+import ItemDetails from './pages/ItemDetails';
 
 const GlobalStyle = createGlobalStyle`
   * {
@@ -26,6 +27,7 @@ function App() {
       <AppContainer>
         <Routes>
           <Route path='/' element={<ItemList />} />
+          <Route path='/items/:id' element={<ItemDetails />} />
         </Routes>
       </AppContainer>
     </ItemContextProvider>

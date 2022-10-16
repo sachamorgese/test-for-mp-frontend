@@ -54,3 +54,5 @@ It's positions at the bottom right of the screen. I couldn't find an icon simila
 got a different one and tried my best to make it look somehow similar.
 
 With this the list items page is over and can move to the item details page.
+
+For the ItemDetails, I thought of a strategy in which if

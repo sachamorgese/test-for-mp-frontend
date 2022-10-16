@@ -11,6 +11,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
 import CameraCircle from '../components/CameraCircle';
+import { CenteredLoadingSpinner } from '../components/LoadingSpinner';
 
 const ALL_CATEGORY = {
   id: 0,
@@ -41,7 +42,7 @@ const Header = styled.div`
 
   .header-top {
     display: flex;
-    height: 40px;
+    height: ${HEADER_CONFIG.topHeight}px;
     align-items: center;
     border-bottom: 1px solid ${COLORS.headerGrayLight};
     justify-content: space-between;
@@ -76,7 +77,7 @@ const Header = styled.div`
     color: ${COLORS.headerGrayDark};
     font-size: 12px;
     padding: 0 10px;
-    height: 30px;
+    height: ${HEADER_CONFIG.bottomHeight}px;
     align-items: center;
 
     > span:not(:last-child) {
@@ -94,13 +95,19 @@ const Header = styled.div`
 `;
 
 export default function ItemList() {
-  const [searchValue, setSearchValue] = useState('');
   const { setItems, items, setCategories, categories } = useItemContext();
+  const [searchValue, setSearchValue] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<number>(0);
   const [filteredItems, setFilteredItems] = useState(items);
+  const [isError, setIsError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
   const navigate = useNavigate();
 
   useEffect(() => {
+    setIsLoading(true);
+    setIsError(false);
+
     const itemsPromise = fetch('http://localhost:8000/items').then((response) =>
       response.json()
     );
@@ -112,12 +119,13 @@ export default function ItemList() {
     // This is to avoid excessive re-renderings.
     // We are awaiting the 2 promises and then using the setters
     // So they get batched and the component only updates once
-    Promise.all([itemsPromise, categoriesPromise]).then(
-      ([itemsRes, categoriesRes]) => {
+    Promise.all([itemsPromise, categoriesPromise])
+      .then(([itemsRes, categoriesRes]) => {
         setItems(itemsRes.data);
         setCategories(categoriesRes.data);
-      }
-    );
+      })
+      .catch(() => setIsError(true))
+      .finally(() => setIsLoading(false));
   }, [setCategories, setItems]);
 
   useEffect(() => {
@@ -140,6 +148,12 @@ export default function ItemList() {
   };
 
   const adjustedCategories = [ALL_CATEGORY, ...categories];
+
+  if (isError) {
+    return <div>There was a problem</div>;
+  }
+
+  if (isLoading) return <CenteredLoadingSpinner size={70} />;
 
   return (
     <>
