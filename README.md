@@ -43,3 +43,4 @@ function to the Search component.
 After that, I started working on styling the header. I tend to work on logic first and then style, but one component at the time.
 I don't like splitting the two tasks completely, especially when using a CSS in JS library where the two concerns are often
 intertwined.
+I added the logic for filtering items by category and styled the rest of the page.

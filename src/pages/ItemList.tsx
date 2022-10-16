@@ -7,8 +7,18 @@ import ItemCard from '../components/ItemCard';
 import { useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faCheck, faCamera } from '@fortawesome/free-solid-svg-icons';
+import { faBell } from '@fortawesome/free-regular-svg-icons';
 
-const HEADER_HEIGHT = 50;
+const HEADER_HEIGHT = 70;
+const HEADER_GRAY_DARK = '#d7d3d3';
+const HEADER_GRAY_LIGHT = '#EDEDED';
+
+const ALL_CATEGORY = {
+  id: 0,
+  name: 'すべて',
+};
 
 const ItemListPage = styled.div`
   width: calc(100% - ${GRID_CONFIG.gap * 2}px);
@@ -24,11 +34,65 @@ const Header = styled.div`
   position: fixed;
   top: 0;
   z-index: 10;
+
+  .header-top {
+    display: flex;
+    height: 40px;
+    align-items: center;
+    border-bottom: 1px solid ${HEADER_GRAY_LIGHT};
+    justify-content: space-between;
+    color: ${HEADER_GRAY_DARK};
+
+    > svg {
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+
+    .search-bar {
+      background-color: ${HEADER_GRAY_LIGHT};
+      max-width: 1296px;
+
+      &::placeholder {
+        color: ${HEADER_GRAY_DARK};
+      }
+    }
+
+    .icons-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      width: 120px;
+    }
+  }
+
+  .header-categories {
+    display: flex;
+    overflow-x: scroll;
+    white-space: nowrap;
+    color: ${HEADER_GRAY_DARK};
+    font-size: 12px;
+    padding: 0 10px;
+    height: 30px;
+    align-items: center;
+
+    > span:not(:last-child) {
+      margin-right: 30px;
+    }
+
+    span.selected {
+      color: #db6d62;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 `;
 
 export default function ItemList() {
   const [searchValue, setSearchValue] = useState('');
-  const { setItems, items, setCategories } = useItemContext();
+  const { setItems, items, setCategories, categories } = useItemContext();
+  const [selectedCategory, setSelectedCategory] = useState<number>(0);
   const [filteredItems, setFilteredItems] = useState(items);
   const navigate = useNavigate();
 
@@ -53,21 +117,55 @@ export default function ItemList() {
   }, [setCategories, setItems]);
 
   useEffect(() => {
-    if (!searchValue) setFilteredItems(items);
-    const filteredItems = items.filter((item) =>
-      item.name.toLowerCase().includes(searchValue.toLowerCase())
-    );
-    setFilteredItems(filteredItems);
-  }, [searchValue, items]);
+    const newFilteredItems = items
+      .filter((item) =>
+        selectedCategory ? item.category_id === selectedCategory : true
+      )
+      .filter((item) =>
+        searchValue ? item.name.toLowerCase().includes(searchValue) : true
+      );
+    setFilteredItems(newFilteredItems);
+  }, [selectedCategory, searchValue, items]);
 
   const handleElementClick = (id: number) => {
     navigate('/items/' + id);
   };
 
+  const handleSearchValueChange = (value: string) => {
+    setSearchValue(value.toLowerCase());
+  };
+
+  const adjustedCategories = [ALL_CATEGORY, ...categories];
+
   return (
     <>
       <Header>
-        <SearchBar value={searchValue} onChange={setSearchValue} />
+        <div className='header-top'>
+          <FontAwesomeIcon icon={faBars} />
+          <SearchBar
+            value={searchValue}
+            onChange={handleSearchValueChange}
+            className='search-bar'
+            placeholder='検索'
+          />
+          <div className='icons-container'>
+            <FontAwesomeIcon icon={faBell} />
+            <FontAwesomeIcon icon={faCheck} />
+          </div>
+        </div>
+        <div className='header-categories'>
+          <>
+            {adjustedCategories.map((c) => (
+              <span
+                key={c.id}
+                onClick={() => setSelectedCategory(Number(c.id))}
+                className={selectedCategory === Number(c.id) ? 'selected' : ''}
+              >
+                {c.name}
+              </span>
+            ))}
+          </>
+        </div>
       </Header>
       <ItemListPage>
         <Grid columnWidth={GRID_CONFIG.columnWidth} gap={GRID_CONFIG.gap}>
