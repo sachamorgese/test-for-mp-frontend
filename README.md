@@ -9,7 +9,10 @@ Added centralized state with React context.
 Created Grid
 Created ItemList page
 Created ItemCard component
-Worked on Search bar (no debouncer)
+Worked on Search bar and implemented search
+Added rest of top header
+Added categories and category selection logic
+Styled rest of header
 
 ## REASONING
 
@@ -32,4 +35,11 @@ For that, not being constrained by legacy code, I'm using a simple grid built in
 agnostic, but the component API is also very limited seen the way I'm using it.
 I then proceeded to create the card items that fill the grid.
 
-I created a search bar component imagining it's something that would be rused somewhere else.
+I created a search bar component imagining it would be re-used somewhere else, but decided not to abstract
+the header in the page since that would require some props drilling or extra state to wire up the search feature.
+The search is handled by the parent, ItemList page, which holds the searched value in its state and passed down the setter
+function to the Search component.
+
+After that, I started working on styling the header. I tend to work on logic first and then style, but one component at the time.
+I don't like splitting the two tasks completely, especially when using a CSS in JS library where the two concerns are often
+intertwined.
