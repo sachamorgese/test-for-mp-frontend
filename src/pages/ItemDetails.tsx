@@ -35,6 +35,10 @@ const Header = styled.nav`
     > svg {
       margin-left: 20px;
       margin-right: 20px;
+      
+      &:first-child {
+        cursor: pointer;
+      }
     }
 
     .item-name {
