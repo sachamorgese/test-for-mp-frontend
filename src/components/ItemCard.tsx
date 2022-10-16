@@ -3,12 +3,13 @@ import { COLORS } from '../config';
 import { Item } from '../types';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-regular-svg-icons';
+import { priceFormatter } from '../utils';
 
-const ItemCardContainer = styled.div`
+const ItemCardContainer = styled.article`
   width: 100%;
   min-height: 190px;
   background: white;
-  color: ${COLORS.backgroundGray};
+  color: ${COLORS.backgroundGrayDark};
   overflow: hidden;
   cursor: pointer;
   display: flex;
@@ -32,7 +33,7 @@ const ItemCardContainer = styled.div`
   .triangle:after {
     content: 'SOLD';
     font-size: 13px;
-    color: white;
+    color: ${COLORS.white};
     letter-spacing: 1.5px;
     top: 9%;
     left: 1%;
@@ -50,10 +51,11 @@ const ItemCardContainer = styled.div`
     justify-content: center;
   }
 
-  p.name {
+  h1.name {
     height: 16px;
     font-size: 14px;
     white-space: nowrap;
+    font-weight: 400;
   }
 
   .price-likes-container {
@@ -81,11 +83,6 @@ const Image = styled.img`
   width: 100%;
 `;
 
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'JPY',
-});
-
 type ItemCardProps = Item & {
   onClick: (id: number) => void;
 };
@@ -96,7 +93,7 @@ export default function ItemCard(props: ItemCardProps) {
       <Image src={props.image} />
       {props.is_sold_out && <span className='triangle' />}
       <div className='details'>
-        <p className='name'>{props.name}</p>
+        <h1 className='name'>{props.name}</h1>
         <div className='price-likes-container'>
           <p className='price'>{priceFormatter.format(props.price)}</p>
           {props.like_count > 0 && (

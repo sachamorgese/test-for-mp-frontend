@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useItemContext } from '../state';
 import Grid from '../components/Grid';
 import styled from 'styled-components';
-import { GRID_CONFIG, HEADER_CONFIG, COLORS } from '../config';
+import { GRID_CONFIG, HEADER_CONFIG, COLORS, PAGE } from '../config';
 import ItemCard from '../components/ItemCard';
 import { useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
@@ -20,14 +20,14 @@ const ALL_CATEGORY = {
 
 const ItemListPage = styled.div`
   width: calc(100% - ${GRID_CONFIG.gap * 2}px);
-  max-width: 1296px;
+  max-width: ${PAGE.containerMaxWidth}px;
   margin: ${HEADER_CONFIG.height}px auto;
   padding: 20px 0 100px;
 
   .camera-circle {
     position: fixed;
-    bottom: -2vh;
-    right: -5vw;
+    bottom: -14px;
+    right: -18px;
     border-radius: 50%;
   }
 `;
@@ -35,7 +35,7 @@ const ItemListPage = styled.div`
 const Header = styled.div`
   height: ${HEADER_CONFIG.height}px;
   width: 100%;
-  background-color: white;
+  background-color: ${COLORS.white};
   position: fixed;
   top: 0;
   z-index: 10;
@@ -79,12 +79,13 @@ const Header = styled.div`
     padding: 0 10px;
     height: ${HEADER_CONFIG.bottomHeight}px;
     align-items: center;
+    list-style: none;
 
-    > span:not(:last-child) {
+    > li:not(:last-child) {
       margin-right: 30px;
     }
 
-    span.selected {
+    li.selected {
       color: ${COLORS.selectedRed};
     }
 
@@ -105,7 +106,7 @@ export default function ItemList() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    setIsLoading(true);
+    if (!items) setIsLoading(true);
     setIsError(false);
 
     const itemsPromise = fetch('http://localhost:8000/items').then((response) =>
@@ -126,7 +127,7 @@ export default function ItemList() {
       })
       .catch(() => setIsError(true))
       .finally(() => setIsLoading(false));
-  }, [setCategories, setItems]);
+  }, [setCategories, setItems, items]);
 
   useEffect(() => {
     const newFilteredItems = items
@@ -158,7 +159,7 @@ export default function ItemList() {
   return (
     <>
       <Header>
-        <div className='header-top'>
+        <nav className='header-top'>
           <FontAwesomeIcon icon={faBars} />
           <SearchBar
             value={searchValue}
@@ -170,20 +171,20 @@ export default function ItemList() {
             <FontAwesomeIcon icon={faBell} />
             <FontAwesomeIcon icon={faCheck} />
           </div>
-        </div>
-        <div className='header-categories'>
+        </nav>
+        <ul className='header-categories'>
           <>
             {adjustedCategories.map((c) => (
-              <span
+              <li
                 key={c.id}
                 onClick={() => setSelectedCategory(Number(c.id))}
                 className={selectedCategory === Number(c.id) ? 'selected' : ''}
               >
                 {c.name}
-              </span>
+              </li>
             ))}
           </>
-        </div>
+        </ul>
       </Header>
       <ItemListPage>
         <Grid columnWidth={GRID_CONFIG.columnWidth} gap={GRID_CONFIG.gap}>

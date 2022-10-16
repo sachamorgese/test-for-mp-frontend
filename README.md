@@ -1,5 +1,9 @@
 # SACHA MORGESE MERPAY FRONTEND TEST
 
+## STACK
+
+CREATE REACT APP for wiring the basic front-end app
+
 ## STEPS
 
 Creating a frontend application using react-create-app
@@ -14,6 +18,8 @@ Added rest of top header
 Added categories and category selection logic
 Styled rest of header
 Create circle with camera icon
+Added Item Description page
+Added scroll to top utility
 
 ## REASONING
 
@@ -55,4 +61,10 @@ got a different one and tried my best to make it look somehow similar.
 
 With this the list items page is over and can move to the item details page.
 
-For the ItemDetails, I thought of a strategy in which if
+For the ItemDetails, I thought of a strategy in which if the item is already in the state, we show it while we wait to load
+from the API. Since I liked the idea, I also retroactively integrated it inside the Item list page.
+
+The Item Details page was more straightforward, being mostly presentational and without any particular logic.
+
+After that and making sure everything works properly, just did some style changing and code cleaning/fixing. I don't want to overdo it
+and spend more than the allotted time adding more than required, but I'm more than happy to answer any question you might have about it.

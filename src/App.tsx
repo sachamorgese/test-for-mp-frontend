@@ -4,6 +4,7 @@ import ItemList from './pages/ItemList';
 import { ItemContextProvider } from './state';
 import styled, { createGlobalStyle } from 'styled-components';
 import ItemDetails from './pages/ItemDetails';
+import ScrollToTop from './utils/ScrollToTop';
 
 const GlobalStyle = createGlobalStyle`
   * {
@@ -11,6 +12,7 @@ const GlobalStyle = createGlobalStyle`
     padding: 0;
     font-family: Open-Sans, Helvetica, Sans-Serif;
     box-sizing: border-box;
+    border: 0;
   }
 `;
 
@@ -23,6 +25,7 @@ const AppContainer = styled.div`
 function App() {
   return (
     <ItemContextProvider>
+      <ScrollToTop />
       <GlobalStyle />
       <AppContainer>
         <Routes>

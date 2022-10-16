@@ -3,7 +3,8 @@ import { COLORS } from '../config';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCamera } from '@fortawesome/free-solid-svg-icons';
 
-const StyledCameraCircle = styled.div`
+const StyledCameraCircle = styled.button`
+  font-size: 1rem;
   height: 100px;
   width: 100px;
   background-color: ${COLORS.lightRed};
@@ -11,7 +12,7 @@ const StyledCameraCircle = styled.div`
   align-items: center;
   justify-content: flex-start;
   flex-direction: column;
-  color: white;
+  color: ${COLORS.white};
   padding-top: 10px;
 
   > svg {
@@ -23,7 +24,7 @@ const StyledCameraCircle = styled.div`
     content: '';
     width: 10px;
     height: 9px;
-    background-color: white;
+    background-color: ${COLORS.white};
     border-radius: 50%;
     top: 54px;
     left: 45px;

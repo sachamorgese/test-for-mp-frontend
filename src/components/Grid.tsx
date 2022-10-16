@@ -1,14 +1,15 @@
 import styled from 'styled-components';
 import { ReactElement } from 'react';
+import { COLORS } from '../config';
 
 type ContainerProps = {
   columnWidth: number;
   gap: number;
 };
 
-const Container = styled.div<ContainerProps>`
+const Container = styled.section<ContainerProps>`
   display: grid;
-  color: white;
+  color: ${COLORS.white};
   grid-template-columns: repeat(
     auto-fill,
     minmax(${({ columnWidth }) => columnWidth}px, 1fr)
