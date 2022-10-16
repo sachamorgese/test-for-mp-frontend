@@ -1,13 +1,14 @@
 import styled from 'styled-components';
+import { COLORS } from '../config';
 import { Item } from '../types';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-regular-svg-icons';
 
 const ItemCardContainer = styled.div`
   width: 100%;
-  min-height: 230px;
+  min-height: 190px;
   background: white;
-  color: #7a7a7a;
+  color: ${COLORS.backgroundGray};
   overflow: hidden;
   cursor: pointer;
   display: flex;
@@ -21,11 +22,11 @@ const ItemCardContainer = styled.div`
 
   .triangle {
     position: absolute;
-    background-color: #e95140;
+    background-color: ${COLORS.lightRed};
     top: 0;
     width: 100%;
     aspect-ratio: 1 / 1;
-    clip-path: polygon(0% 0%, 0% 50%, 50% 0%);
+    clip-path: polygon(0% 0%, 0% 40%, 40% 0%);
   }
 
   .triangle:after {
@@ -33,8 +34,8 @@ const ItemCardContainer = styled.div`
     font-size: 13px;
     color: white;
     letter-spacing: 1.5px;
-    top: 11%;
-    left: 2%;
+    top: 9%;
+    left: 1%;
     display: block;
     position: absolute;
     transform: rotate(-45deg);

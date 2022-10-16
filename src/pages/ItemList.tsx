@@ -2,18 +2,15 @@ import * as React from 'react';
 import { useItemContext } from '../state';
 import Grid from '../components/Grid';
 import styled from 'styled-components';
-import { GRID_CONFIG } from '../config';
+import { GRID_CONFIG, HEADER_CONFIG, COLORS } from '../config';
 import ItemCard from '../components/ItemCard';
 import { useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faCheck, faCamera } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
-
-const HEADER_HEIGHT = 70;
-const HEADER_GRAY_DARK = '#d7d3d3';
-const HEADER_GRAY_LIGHT = '#EDEDED';
+import CameraCircle from '../components/CameraCircle';
 
 const ALL_CATEGORY = {
   id: 0,
@@ -23,12 +20,19 @@ const ALL_CATEGORY = {
 const ItemListPage = styled.div`
   width: calc(100% - ${GRID_CONFIG.gap * 2}px);
   max-width: 1296px;
-  margin: ${HEADER_HEIGHT}px auto;
+  margin: ${HEADER_CONFIG.height}px auto;
   padding: 20px 0 100px;
+
+  .camera-circle {
+    position: fixed;
+    bottom: -2vh;
+    right: -5vw;
+    border-radius: 50%;
+  }
 `;
 
 const Header = styled.div`
-  height: ${HEADER_HEIGHT}px;
+  height: ${HEADER_CONFIG.height}px;
   width: 100%;
   background-color: white;
   position: fixed;
@@ -39,9 +43,9 @@ const Header = styled.div`
     display: flex;
     height: 40px;
     align-items: center;
-    border-bottom: 1px solid ${HEADER_GRAY_LIGHT};
+    border-bottom: 1px solid ${COLORS.headerGrayLight};
     justify-content: space-between;
-    color: ${HEADER_GRAY_DARK};
+    color: ${COLORS.headerGrayDark};
 
     > svg {
       margin-left: 20px;
@@ -49,11 +53,11 @@ const Header = styled.div`
     }
 
     .search-bar {
-      background-color: ${HEADER_GRAY_LIGHT};
+      background-color: ${COLORS.headerGrayLight};
       max-width: 1296px;
 
       &::placeholder {
-        color: ${HEADER_GRAY_DARK};
+        color: ${COLORS.headerGrayDark};
       }
     }
 
@@ -69,7 +73,7 @@ const Header = styled.div`
     display: flex;
     overflow-x: scroll;
     white-space: nowrap;
-    color: ${HEADER_GRAY_DARK};
+    color: ${COLORS.headerGrayDark};
     font-size: 12px;
     padding: 0 10px;
     height: 30px;
@@ -80,7 +84,7 @@ const Header = styled.div`
     }
 
     span.selected {
-      color: #db6d62;
+      color: ${COLORS.selectedRed};
     }
 
     &::-webkit-scrollbar {
@@ -175,6 +179,7 @@ export default function ItemList() {
             ))}
           </>
         </Grid>
+        <CameraCircle className='camera-circle' />
       </ItemListPage>
     </>
   );

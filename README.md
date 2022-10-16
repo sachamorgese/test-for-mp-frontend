@@ -13,6 +13,7 @@ Worked on Search bar and implemented search
 Added rest of top header
 Added categories and category selection logic
 Styled rest of header
+Create circle with camera icon
 
 ## REASONING
 
@@ -27,6 +28,9 @@ Next, I added a route for Error Handling since React Router V6 offers a very sim
 Finally, I added the state using React Context. The application was simple enough to not need a centralized state, but
 creating it with the idea of it being scalable, I decided to add a simple state.
 The choice of context is simple: Simplicity and bundle size. It's included in React and requires almost no boilerplate.
+
+I decided to use the iPhone SE as a target, but I also made sure phones up to 320px in width would still be able to
+see two columns on the grid.
 
 Starting to work on the item list without clear sizing, I decided to make it responsive to a certain extent. I want the page
 to look like on the pictures when in mobile mode, but also to be able to scale it for desktop in the hypothetical future.
@@ -44,3 +48,9 @@ After that, I started working on styling the header. I tend to work on logic fir
 I don't like splitting the two tasks completely, especially when using a CSS in JS library where the two concerns are often
 intertwined.
 I added the logic for filtering items by category and styled the rest of the page.
+
+The circle with camera icon is its own component, again, with the idea in mind it will be reused somewhere else.
+It's positions at the bottom right of the screen. I couldn't find an icon similar to the one in the example images, so I
+got a different one and tried my best to make it look somehow similar.
+
+With this the list items page is over and can move to the item details page.
