@@ -1,12 +1,26 @@
-# SACHA MORGESE MERPAY FRONTEND TEST
+# SACHA MORGESE MERCARI/MERPAY FRONTEND TEST
 
-## STACK
+## How to run
 
-CREATE REACT APP for wiring the basic front-end app
+```shell
+npm i
+npm run start:dev
+```
+
+## Libraries used
+
+Create React App for wiring the basic front-end app
+Styled Components for styling
+React Router for Routing
+FontAwesome for icons
+TypeScrypt for type checking
+Eslint and prettier for code quality
+Lint-staged for automating linting
+Concurrently to run multiple scripts (and ke sure they work on all environments)
 
 ## STEPS
 
-Creating a frontend application using react-create-app
+Created a frontend application using react-create-app
 Added some configuration to the repo for installing/running/linting
 Added Frontend libraries (React Router, Styled Components)
 Added centralized state with React context.
@@ -58,11 +72,13 @@ I added the logic for filtering items by category and styled the rest of the pag
 The circle with camera icon is its own component, again, with the idea in mind it will be reused somewhere else.
 It's positions at the bottom right of the screen. I couldn't find an icon similar to the one in the example images, so I
 got a different one and tried my best to make it look somehow similar.
-
 With this the list items page is over and can move to the item details page.
 
 For the ItemDetails, I thought of a strategy in which if the item is already in the state, we show it while we wait to load
-from the API. Since I liked the idea, I also retroactively integrated it inside the Item list page.
+from the API. Since I liked the idea, I also retroactively integrated it inside the Item list page. If we reload the page
+we'll briefly see a loading spinner before seeing the components.
+
+For both page there is also some very basic error handling, with a message showing in case of an error.
 
 The Item Details page was more straightforward, being mostly presentational and without any particular logic.
 
