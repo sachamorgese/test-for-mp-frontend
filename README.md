@@ -1,4 +1,8 @@
-# SACHA MORGESE MERCARI/MERPAY FRONTEND TEST
+# SACHA MORGESE MP FRONTEND TEST
+
+Hey there reader who might be interested in this application. Please know that this was considered a failed test from the
+company who asked me to make it so have a look at your own risk. I think it's pretty good but, hey, what do I know! :)
+Regardless, I hope it helps!
 
 ## How to run
 

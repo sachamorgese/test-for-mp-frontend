@@ -1,7 +1,3 @@
-# Merpay/Mercoin frontend skill test
-
-Please do not disclose any information about the skill test to any third party.
-
 ## Graphical elements
 
 No graphical elements are provided. Please feel free to use any Free or Open Source resources to create the best user experience.  
@@ -11,8 +7,7 @@ Reproduce the provided design specification. For example, if a "Like" icon is a 
 
 * Is the application implemented and the development environment built using modern libraries? For example, React, Vue.js, Preact, or Svelte.
 * Is the application implemented using TypeScript and passing tests and Lint?
-  * Make sure your code is expecting production and could be maintained.
-
+* Make sure your code is expecting production and could be maintained.
 * Does the application meet the minimum requirements as below?
 
 ## Minimum requirements
@@ -28,9 +23,3 @@ Reproduce the provided design specification. For example, if a "Like" icon is a 
 7. Use the provided [API](./API.md) for showing the items.
 8. Use English for communication, commit messages, and comment.
 9. Describe the architecture and strategy you have adopted on `README.md`.
-
-## Design specification
-
-![UI specifications](./image/1.png)
-
-![Data Description](./image/2.png)
